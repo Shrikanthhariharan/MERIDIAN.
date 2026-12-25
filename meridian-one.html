@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian One — The Blue Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--signal:#1f3dff;--deep:#0b1a7a;--paper:#f2f4ff;--ink:#070b2e;--finish:#b9c4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;background:var(--signal);color:var(--paper)}
+h1,h2,h3{font-family:Anybody,Impact,sans-serif;line-height:1.05}
+h1{font-size:clamp(3rem,13vw,11rem)}
+h2{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1.5rem}
+a{color:inherit}
+.track{height:500vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;perspective:1200px}
+.stage h1{position:absolute;top:4vh;left:0;width:100%;text-align:center;opacity:.22}
+.phone{width:min(250px,55vw);aspect-ratio:9/19;position:relative;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:38px;backface-visibility:hidden;border:7px solid var(--finish)}
+.front{background:linear-gradient(160deg,#10206e,#02040f);transform:translateZ(7px);display:grid;place-items:center;font:800 2rem Anybody,sans-serif}
+.back{background:var(--finish);transform:rotateY(180deg) translateZ(7px)}
+.back::after{content:"";position:absolute;top:18px;left:18px;width:70px;height:70px;border-radius:50%;background:#050820;box-shadow:inset 0 0 0 10px #333a66}
+.edge{position:absolute;inset:0;border-radius:38px;background:var(--finish);filter:brightness(.7)}
+.copy{position:absolute;left:6vw;bottom:14vh;max-width:22rem;transition:opacity .3s}
+.copy h3{font-size:2rem;margin-bottom:.5rem}
+.controls{position:absolute;bottom:3vh;display:flex;gap:12px;align-items:center}
+button,input,select{font:inherit}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--paper);cursor:pointer}
+.sw[aria-pressed=true]{outline:3px solid var(--paper);outline-offset:3px}
+section{padding:6rem max(6vw,calc((100% - 960px)/2));background:var(--paper);color:var(--ink)}
+section.blue{background:var(--deep);color:var(--paper)}
+table{width:100%;border-collapse:collapse}
+td{padding:.8rem 0;border-bottom:1px solid #0b1a7a33;vertical-align:top}
+td:first-child{font-weight:600;width:35%}
+details{border-bottom:1px solid #0b1a7a33;padding:1rem 0}
+summary{cursor:pointer;font-weight:600}
+form{display:grid;gap:1rem;max-width:26rem}
+input,select,.go{padding:.8rem 1rem;border-radius:8px;border:2px solid var(--paper)}
+.go{background:var(--paper);color:var(--deep);font-weight:600;cursor:pointer}
+.trap{position:absolute;left:-9999px}
+footer{padding:3rem 6vw;background:var(--ink)}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+@media(max-width:767px){.copy{top:14vh;bottom:auto;left:6vw;right:6vw;text-align:center;max-width:none}.phone{width:min(190px,48vw);margin-top:16vh}.stage h1{top:3vh}}
+</style>
+</head>
+<body>
+<main>
+<div class="track" id="track">
+  <div class="stage">
+    <h1>Meridian One</h1>
+    <div class="phone" id="phone" role="img" aria-label="Meridian One phone">
+      <div class="edge" style="transform:translateZ(-5px)"></div>
+      <div class="edge"></div>
+      <div class="edge" style="transform:translateZ(5px)"></div>
+      <div class="face front">one</div>
+      <div class="face back"></div>
+    </div>
+    <div class="copy" id="copy" aria-live="polite"><h3></h3><p></p></div>
+    <div class="controls" id="swatches"></div>
+  </div>
+</div>
+
+<section>
+  <h2>A phone that says what it does</h2>
+  <p>Meridian One is a concept phone built around a simple idea: a clear screen, a calm design and nothing you have to decode.</p>
+</section>
+
+<section class="blue">
+  <h2>Finishes</h2>
+  <p>You’ve picked <strong id="chosen"></strong>. Change it any time with the circles under the phone or in the form below.</p>
+</section>
+
+<section>
+  <h2>Specifications</h2>
+  <table>
+    <tr><td>Display</td><td>6.3-inch OLED, 120 Hz</td></tr>
+    <tr><td>Camera</td><td>50 MP main camera</td></tr>
+    <tr><td>Battery</td><td>4,800 mAh</td></tr>
+    <tr><td>Storage</td><td>256 GB</td></tr>
+  </table>
+  <p>Concept figures, not a real product.</p>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Can I buy it today?</summary><p>No. Meridian One is a concept.</p></details>
+  <details><summary>Does reserving cost anything?</summary><p>No. There is no payment on this page.</p></details>
+  <details><summary>Where is my email stored?</summary><p>Only in this browser. This demo sends nothing to a server.</p></details>
+</section>
+
+<section class="blue" id="reserve">
+  <h2>Reserve yours</h2>
+  <form id="form">
+    <label for="email">Email</label>
+    <input id="email" type="email" required>
+    <label for="finish">Finish</label>
+    <select id="finish"></select>
+    <input class="trap" id="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="go">Reserve</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <details><summary>Privacy</summary><p>This demo keeps your reservation in your browser’s local storage. Clear your site data to remove it.</p></details>
+  <details><summary>Terms</summary><p>A reservation here is a demonstration. It creates no order or obligation.</p></details>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const finishes=[['Signal Blue','#3b5bff'],['Chalk','#e8e8e2'],['Graphite','#3a3d48'],['Ember','#e8643c']];
+const chapters=[
+  ['Meet Meridian One','Scroll to turn it around.'],
+  ['A clear screen','Bright, smooth and easy to read.'],
+  ['One honest camera','A single lens that does its job well.'],
+  ['Made to last the day','Charge it at night and get on with things.'],
+  ['Choose your finish','Pick a colour below, then reserve.']];
+
+function setFinish(i){
+  document.documentElement.style.setProperty('--finish',finishes[i][1]);
+  document.querySelectorAll('.sw').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  $('finish').value=i;
+  $('chosen').textContent=finishes[i][0];
+}
+finishes.forEach(([name,colour],i)=>{
+  const b=document.createElement('button');
+  b.className='sw';b.style.background=colour;b.title=name;
+  b.setAttribute('aria-label',name);b.onclick=()=>setFinish(i);
+  $('swatches').append(b);
+  $('finish').add(new Option(name,i));
+});
+$('finish').onchange=e=>setFinish(+e.target.value);
+setFinish(0);
+
+let current=-1;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function update(){
+  const t=$('track'),p=Math.min(1,Math.max(0,-t.getBoundingClientRect().top/(t.offsetHeight-innerHeight)));
+  $('phone').style.transform=still?'rotateY(-20deg)':`rotateY(${-20+p*380}deg) rotateX(${Math.sin(p*Math.PI)*12}deg)`;
+  const c=Math.min(4,Math.floor(p*5));
+  if(c!==current){
+    current=c;
+    $('copy').querySelector('h3').textContent=chapters[c][0];
+    $('copy').querySelector('p').textContent=chapters[c][1];
+  }
+}
+addEventListener('scroll',update,{passive:true});
+addEventListener('resize',update);
+update();
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const name=finishes[$('finish').value][0];
+  if(!$('company').value){
+    try{
+      const list=JSON.parse(localStorage.getItem('reservations')||'[]');
+      list.push({email:$('email').value,finish:name,at:new Date().toISOString()});
+      localStorage.setItem('reservations',JSON.stringify(list));
+    }catch(err){
+      $('msg').textContent='Your browser blocked saving. Allow site storage and try again.';
+      return;
+    }
+  }
+  $('msg').textContent=`Reserved in ${name}. This is a demo, so no email will be sent.`;
+  $('email').value='';
+};
+</script>
+</body>
+</html>
